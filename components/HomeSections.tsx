@@ -5,13 +5,13 @@ import {
   differentials,
   faqs,
   processSteps,
-  services,
 } from "../data/site";
 import { AutomationConsole, SiteDeviceVisual } from "./Visuals";
 import { ContactCTA } from "./ContactCTA";
 import { EditorialHero } from "./EditorialHero";
 import { FounderPortrait } from "./FounderPortrait";
 import { ProjectsCarousel } from "./ProjectsCarousel";
+import { ServicesStory } from "./ServicesStory";
 import { Reveal } from "./Reveal";
 
 function SectionHeading({
@@ -39,34 +39,7 @@ export function Hero() {
 }
 
 export function Services() {
-  return (
-    <section className="section services-section" id="servicos">
-      <div className="container">
-        <Reveal>
-          <div className="section-topline">
-            <SectionHeading
-              eyebrow="O que construímos"
-              title={<>Soluções digitais<br />sob medida.</>}
-              text="Do primeiro contato à operação do dia a dia, a tecnologia deve facilitar o trabalho e abrir novas possibilidades."
-            />
-            <p className="section-note">Um parceiro técnico para transformar problemas e ideias em experiências digitais bem resolvidas.</p>
-          </div>
-        </Reveal>
-        <div className="services-grid">
-          {services.map((service, index) => (
-            <Reveal key={service.index} delay={(index % 3) * 80}>
-              <article className="service-card">
-                <div className="service-card-top"><span>{service.index}</span><i aria-hidden="true">↗</i></div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <div className="tag-row">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <ServicesStory />;
 }
 
 export function Capabilities() {
@@ -81,12 +54,14 @@ export function Capabilities() {
               <p>Nem todo problema cabe em um pacote pronto. Entendemos o cenário, organizamos as prioridades e construímos a solução adequada.</p>
               <a className="text-link text-link-light" href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer">Conversar sobre uma ideia <span>→</span></a>
             </div>
-            <div className="capability-orbit" aria-label="Tipos de soluções que podem ser desenvolvidas">
-              <div className="orbit-grid" aria-hidden="true" />
-              <div className="orbit-center"><span>Seu<br />desafio</span><i /></div>
-              {capabilities.map((capability, index) => (
-                <span className={`orbit-chip orbit-chip-${index + 1}`} key={capability}>{capability}</span>
-              ))}
+            <div className="orbit-stage" data-home-tilt>
+              <div className="capability-orbit" aria-label="Tipos de soluções que podem ser desenvolvidas">
+                <div className="orbit-grid" aria-hidden="true" />
+                <div className="orbit-center"><span>Seu<br />desafio</span><i /></div>
+                {capabilities.map((capability, index) => (
+                  <span className={`orbit-chip orbit-chip-${index + 1}`} key={capability}>{capability}</span>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>
@@ -215,8 +190,9 @@ export function Founder() {
           <div className="founder-copy">
             <span className="eyebrow"><i /> Quem está por trás</span>
             <blockquote>“Tecnologia deve resolver problemas reais.”</blockquote>
-            <p>Felipe Lima Machado é o fundador e responsável pelo desenvolvimento das soluções. O trabalho nasce de uma ideia simples: entender bem antes de construir.</p>
-            <p>Cada projeto combina proximidade no atendimento, cuidado com a experiência e responsabilidade técnica para transformar uma necessidade em algo claro, útil e preparado para evoluir.</p>
+            <p>Sou Felipe Lima Machado, fundador e responsável pelo desenvolvimento. Você conversa diretamente com quem entende a necessidade e constrói a solução.</p>
+            <p>Sites, sistemas e automações feitos a partir do seu contexto, com escopo claro e espaço para evoluir.</p>
+            <a className="studio-link" href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer">Conversar com Felipe <span aria-hidden="true">↗</span></a>
             <div className="founder-principles">
               <span><i>01</i> Ouvir com atenção</span>
               <span><i>02</i> Construir com clareza</span>

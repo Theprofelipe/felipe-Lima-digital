@@ -32,7 +32,7 @@ test("server-renders the complete home page", async () => {
 
   const html = await response.text();
   assert.match(html, /<html lang="pt-BR">/i);
-  assert.match(html, /Criamos tecnologia/);
+  assert.match(html, /Sua próxima fase/);
   assert.match(html, /Soluções digitais/);
   assert.match(html, /Felipe Lima Machado/);
   assert.match(html, /flowlead-feature-card/);

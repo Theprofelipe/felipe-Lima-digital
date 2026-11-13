@@ -46,7 +46,7 @@ export const navigation = [
   { label: "Início", href: "/#inicio" },
   { label: "Serviços e pacotes", href: "/servicos" },
   { label: "Sites", href: "/sites" },
-  { label: "Projetos", href: "/#projetos" },
+  { label: "Portfólio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   { label: "Sobre", href: "/#sobre" },
   { label: "Contato", href: "/#contato" },

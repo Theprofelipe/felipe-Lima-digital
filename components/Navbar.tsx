@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { contactLinks, navigation } from "../data/site";
+import { HomeMotionControl } from "./HomeMotion";
 
 export function Brand() {
   return (
@@ -17,7 +18,7 @@ export function Brand() {
   );
 }
 
-export function Navbar() {
+export function Navbar({ homeMotion = false }: { homeMotion?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -38,8 +39,11 @@ export function Navbar() {
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
-        menuButtonRef.current?.focus();
+        const button = menuButtonRef.current;
+        if (button?.getAttribute("aria-expanded") === "true") {
+          setOpen(false);
+          button.focus();
+        }
       }
     };
     frame = window.requestAnimationFrame(updateScrollState);
@@ -54,7 +58,7 @@ export function Navbar() {
 
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="nav-shell">
+      <div className={homeMotion ? "nav-shell has-home-motion" : "nav-shell"}>
         <a href="/#inicio" className="brand-link" onClick={() => setOpen(false)}>
           <Brand />
         </a>
@@ -69,6 +73,7 @@ export function Navbar() {
           Solicitar orçamento
         </a>
 
+        {homeMotion && <HomeMotionControl />}
         <button
           ref={menuButtonRef}
           className={`menu-toggle ${open ? "is-open" : ""}`}
@@ -102,6 +107,6 @@ export function Navbar() {
           </a>
         </div>
       </nav>
-    </header>
+    <noscript><nav className="no-js-nav" aria-label="Navegação sem JavaScript">{navigation.map((item) => <a key={item.label} href={item.href}>{item.label}</a>)}</nav></noscript></header>
   );
 }

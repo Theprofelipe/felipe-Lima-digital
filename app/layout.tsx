@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { BudgetWizard } from "../components/BudgetWizard";
+
 import { SiteMotion } from "../components/SiteMotion";
 import { siteConfig } from "../data/site";
 import "./globals.css";
+import "./cinematic.css";
+import "./studio.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -56,8 +59,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
+
       <body>
+
         <a className="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
         <div id="conteudo-principal" tabIndex={-1}>{children}</div>
         <SiteMotion />

@@ -13,6 +13,10 @@ import {
   Services,
   SitesShowcase,
 } from "../components/HomeSections";
+import { HomePortfolioBridge } from "../components/HomePortfolioBridge";
+import { HomeExperience } from "../components/HomeExperience";
+import { HomeMotion } from "../components/HomeMotion";
+import { SiteOpening } from "../components/SiteOpening";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 import { siteConfig } from "../data/site";
@@ -35,16 +39,21 @@ export default function Home() {
   };
 
   return (
-    <>
+    <HomeMotion>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <Navbar />
+      <Navbar homeMotion />
       <main>
         <Hero />
-        <Services />
+        <div className="home-overlap">
+          <HomePortfolioBridge />
+          <Services />
+        </div>
         <Capabilities />
         <Automation />
-        <SitesShowcase />
-        <Projects />
+        <div className="home-overlap">
+          <SitesShowcase />
+          <Projects />
+        </div>
         <Process />
         <Differentials />
         <Founder />
@@ -52,8 +61,10 @@ export default function Home() {
         <FAQ />
         <ContactCTA />
       </main>
+      <HomeExperience />
+      <SiteOpening />
       <Footer />
-    </>
+    </HomeMotion>
   );
 }
 

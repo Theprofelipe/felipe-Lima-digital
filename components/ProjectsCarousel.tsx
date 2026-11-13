@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/site";
+import { useHomeMotionPaused } from "./HomeMotion";
 
 export function ProjectsCarousel({ compact = false }: { compact?: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const scrollFrameRef = useRef(0);
   const [active, setActive] = useState(0);
+  const paused = useHomeMotionPaused();
   const featuredProject = projects.find((project) => project.slug === "flowlead");
   const visibleProjects = compact
     ? projects
@@ -17,8 +19,8 @@ export function ProjectsCarousel({ compact = false }: { compact?: boolean }) {
     const track = trackRef.current;
     if (!track) return;
     const slide = track.children[next] as HTMLElement | undefined;
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    slide?.scrollIntoView({ behavior, block: "nearest", inline: "start" });
+    const behavior = paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    if (slide) track.scrollTo({ left: slide.offsetLeft, behavior });
     setActive(next);
   };
 
@@ -61,7 +63,7 @@ export function ProjectsCarousel({ compact = false }: { compact?: boolean }) {
             <span className="flowlead-feature-cta">Explorar demonstração <i aria-hidden="true">→</i></span>
           </div>
 
-          <div className="flowlead-feature-preview" aria-hidden="true">
+          <div className="flowlead-feature-preview" data-home-tilt aria-hidden="true">
             <div className="flowlead-feature-window">
               <header><b>FL</b><span>FlowLead · visão comercial</span><em><i /> Local</em></header>
               <main>
@@ -96,7 +98,7 @@ export function ProjectsCarousel({ compact = false }: { compact?: boolean }) {
       <div className="projects-track" ref={trackRef} onScroll={onScroll} role="region" aria-roledescription="carrossel" aria-label="Projetos adicionais selecionados">
         {visibleProjects.map((project) => (
           <article className="project-slide" key={project.slug} aria-label={`${project.name}, ${project.category}`}>
-            <div className={`project-art project-art-${project.tone}`}>
+            <div className={`project-art project-art-${project.tone}`} data-home-tilt>
               <span className="concept-label">{project.status}</span>
               <div className="project-browser">
                 <div className="project-browser-top"><span><i /><i /><i /></span><em>{project.slug}</em></div>

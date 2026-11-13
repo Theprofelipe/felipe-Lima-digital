@@ -16,6 +16,8 @@ export function Reveal({
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+    // The home has chapter-specific choreography; its content stays visible.
+    if (element.closest(".studio-home") || !("IntersectionObserver" in window)) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const bounds = element.getBoundingClientRect();
