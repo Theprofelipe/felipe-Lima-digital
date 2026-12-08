@@ -99,17 +99,45 @@ export default function PortfolioPage() {
               <p>O digital também pode simplificar o que acontece nos bastidores. Desenvolvemos ferramentas que conectam informação, rotina e decisão.</p>
             </div>
 
-            <article className="portfolio-radar" aria-labelledby="portfolio-radar-title">
+
+            <article className="portfolio-product portfolio-product--girovi" id="girovi" aria-labelledby="portfolio-girovi-title">
+              <div className="portfolio-product-copy">
+                <p className="portfolio-segment">01 / Produto autoral · Piloto Android</p>
+                <h3 id="portfolio-girovi-title">GIROVI</h3>
+                <p className="portfolio-product-lead">Menos tempo organizando. Mais tempo entregando.</p>
+                <p>Aplicativo para organizar a jornada de entregadores, da importação de pacotes à próxima parada, com revisão de endereços, navegação e registro de entregas.</p>
+                <ul className="portfolio-radar-features"><li>Importação CSV e agrupamento de paradas.</li><li>Navegação via Google Maps e registro de entregas.</li><li>Retomada da jornada com persistência local.</li></ul>
+                <p className="portfolio-radar-stack">Android · SQLite · CSV · Google Maps</p>
+                <a className="portfolio-project-link" href="https://github.com/Theprofelipe/Theprofelipe/blob/main/projetos/girovi.md" target="_blank" rel="noopener noreferrer">Estudo de caso técnico <span aria-hidden="true">↗</span></a>
+              </div>
+              <figure className="portfolio-product-figure">
+                <div className="portfolio-girovi-art" role="img" aria-label="Ilustração conceitual de uma jornada de entregas em três etapas">
+                  <svg viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+                    <defs><pattern id="girovi-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" strokeOpacity=".07"/></pattern></defs>
+                    <rect width="420" height="300" rx="24" fill="#111822"/><rect width="420" height="300" rx="24" fill="url(#girovi-grid)"/>
+                    <path d="M64 230H142V155H252V79H356" fill="none" stroke="#334155" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M64 230H142V155H252V79H356" fill="none" stroke="#ff9d52" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="8 9"/>
+                    {[ [64,230],[252,155],[356,79] ].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="19" fill="#f8f5ee"/><text x={x} y={y+5} textAnchor="middle" fontSize="14" fontWeight="700" fill="#111822">{i+1}</text></g>)}
+                    <text x="24" y="37" fill="#fff" fontSize="14" letterSpacing="3">GIROVI / ROTA</text>
+                  </svg>
+                  <div className="portfolio-girovi-steps"><span>01 Importar</span><span>02 Navegar</span><span>03 Concluir</span></div>
+                </div>
+                <figcaption>Ilustração conceitual do fluxo, não uma captura do aplicativo.</figcaption>
+              </figure>
+            </article>
+
+            <article className="portfolio-radar" id="radar-de-leads" aria-labelledby="portfolio-radar-title">
               <div className="portfolio-radar-copy">
-                <p className="portfolio-segment">Sistema próprio</p>
+                <p className="portfolio-segment">02 / Produto autoral · Inteligência comercial</p>
                 <h3 id="portfolio-radar-title">Radar de Leads</h3>
-                <p>Uma ferramenta de prospecção e organização comercial para gerenciar leads, filtrar oportunidades, consultar o histórico e acompanhar as próximas ações.</p>
+                <p>Da descoberta de empresas à próxima oportunidade: uma plataforma de prospecção que conecta dados geográficos, filtros de pesquisa e acompanhamento comercial.</p>
                 <ul className="portfolio-radar-features">
                   <li>Busca e filtros por cidade, segmento e status.</li>
                   <li>Registro de atividades e mudanças de etapa.</li>
                   <li>Priorização e acompanhamento das próximas ações.</li>
                 </ul>
-                <p className="portfolio-radar-stack">Desenvolvido com Node.js, TypeScript e SQLite.</p>
+                <p className="portfolio-radar-stack">Node.js · TypeScript · Express · SQLite · DuckDB · Overture Maps</p>
+                <a className="portfolio-project-link" href="https://github.com/Theprofelipe/Theprofelipe/blob/main/projetos/radar-de-leads.md" target="_blank" rel="noopener noreferrer">Estudo de caso técnico <span aria-hidden="true">↗</span></a>
                 <a className="portfolio-project-link" href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" data-budget-wizard aria-haspopup="dialog">
                   Conversar sobre um sistema <span aria-hidden="true">↗</span>
                 </a>
